@@ -15,6 +15,7 @@ class OrderRequest(BaseModel):
     order_id: int
     product: str
     quantity: int
+    delivery_method: str
 
 
 @app.post("/orders", status_code=202)
