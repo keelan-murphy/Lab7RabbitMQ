@@ -35,3 +35,25 @@ I pressed Ctrl+C after `Received order` and before `Processed`. Consumers droppe
 ## In your own words, what does an event loop do while an async function is awaiting a network operation?
 
 It sets that function aside while the network call is unfinished and runs other work that is ready. When RabbitMQ responds, the event loop continues the function that was waiting.
+
+## Lab 8
+
+### What is the difference between two consumers sharing one queue and two subscriber queues bound to a fanout exchange?
+
+Two consumers on one queue share the work, so each message goes to only one of them. A fanout exchange copies each event into every bound queue, so Notification and Analytics each get their own copy.
+
+### When Analytics was stopped, what happened to its Ready count and to Notification processing?
+
+Notification still received the new event and processed it. Analytics did not, and the Ready count on lab8.analytics went up until that listener was started again.
+
+### What is the difference between order.* and order.#? Give an example that matches one but not the other.
+
+order.* matches exactly one word after the dot, so it matches order.created but not order.created.online. order.# matches zero or more words, so it matches order.created and order.created.online.
+
+### Why did the event_listener.py program work for different queues without new Python code?
+
+The queue name is passed on the command line and stored in QUEUE_NAME. The same listener declares that queue and prints the body. The exchange bindings decide which messages arrive.
+
+### What is a poison message, and why does dead lettering require a configured route?
+
+A poison message fails every time it is processed, for example because the body is invalid. RabbitMQ only dead-letters it when the queue has a dead-letter exchange configured and the consumer rejects it without requeue. A dead-letter queue is not created automatically.
